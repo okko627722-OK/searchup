@@ -672,16 +672,16 @@ impl SearchWindow {
         if !leading.is_empty() {
             files.retain(|hit| !leading.iter().any(|pin| pin.key() == hit.key()));
         }
-        if matches!(query.scope, Scope::All | Scope::Actions) {
-            if let Some(value) = answer(query.text) {
-                leading.push(Hit {
-                    title: value.clone(),
-                    detail: "Press Enter to copy".into(),
-                    group: "Answer",
-                    icon: gio::ThemedIcon::new("accessories-calculator-symbolic").upcast(),
-                    action: Action::Copy(value),
-                });
-            }
+        if matches!(query.scope, Scope::All | Scope::Actions)
+            && let Some(value) = answer(query.text)
+        {
+            leading.push(Hit {
+                title: value.clone(),
+                detail: "Press Enter to copy".into(),
+                group: "Answer",
+                icon: gio::ThemedIcon::new("accessories-calculator-symbolic").upcast(),
+                action: Action::Copy(value),
+            });
         }
         if query.scope == Scope::Apps || (query.scope == Scope::All && !query.text.is_empty()) {
             leading.extend(self.app_hits(&lowercase));
@@ -1238,12 +1238,13 @@ impl SearchWindow {
             let receive = background(move || preview_text(&path));
             let weak = Rc::downgrade(self);
             glib::spawn_future_local(async move {
-                if let (Some(this), Ok(text)) = (weak.upgrade(), receive.recv().await) {
-                    if this.preview_revision.get() == revision && !text.trim().is_empty() {
-                        let excerpt: String = text.chars().take(4000).collect();
-                        this.preview_contents
-                            .append(&wrapped(excerpt.trim(), "preview-text"));
-                    }
+                if let (Some(this), Ok(text)) = (weak.upgrade(), receive.recv().await)
+                    && this.preview_revision.get() == revision
+                    && !text.trim().is_empty()
+                {
+                    let excerpt: String = text.chars().take(4000).collect();
+                    this.preview_contents
+                        .append(&wrapped(excerpt.trim(), "preview-text"));
                 }
             });
         }

@@ -330,10 +330,10 @@ fn navigation(pages: &gtk::Stack, app: &gtk::Application) -> gtk::Box {
     }
     let stack = pages.downgrade();
     list.connect_row_selected(move |_, row| {
-        if let (Some(stack), Some(row)) = (stack.upgrade(), row) {
-            if let Some((key, _, _)) = PAGES.get(row.index() as usize) {
-                stack.set_visible_child_name(key);
-            }
+        if let (Some(stack), Some(row)) = (stack.upgrade(), row)
+            && let Some((key, _, _)) = PAGES.get(row.index() as usize)
+        {
+            stack.set_visible_child_name(key);
         }
     });
     list.select_row(list.row_at_index(0).as_ref());
@@ -382,10 +382,10 @@ fn theme_picker(parent: &gtk::Box, model: &Model, search: &Rc<SearchWindow>, sta
         let status = status.clone();
         button.connect_toggled(move |button| {
             check.set_visible(button.is_active());
-            if button.is_active() {
-                if let Some(search) = search.upgrade() {
-                    search.set_theme(theme, &status);
-                }
+            if button.is_active()
+                && let Some(search) = search.upgrade()
+            {
+                search.set_theme(theme, &status);
             }
         });
         grid.append(&button);

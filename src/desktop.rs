@@ -777,7 +777,7 @@ mod tests {
         let path = Path::new("/some dir/𝛂 $'100%u\\SearchUp");
         let command = terminal_command(path).unwrap();
         assert!(command.contains("100%%u"));
-        let arguments = glib::shell_parse_argv(&command.replace("%%", "%")).unwrap();
+        let arguments = glib::shell_parse_argv(command.replace("%%", "%")).unwrap();
         assert_eq!(arguments, [path.as_os_str(), std::ffi::OsStr::new("--tui")]);
     }
 
