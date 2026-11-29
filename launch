@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+project=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
+binary="${CARGO_TARGET_DIR:-$project/target}/release/searchup"
+if [ ! -x "$binary" ]; then
+    printf '%s\n' 'Build SearchUp first with cargo build --release.' >&2
+    exit 1
+fi
+exec "$binary" "$@"

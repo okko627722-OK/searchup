@@ -1,0 +1,264 @@
+<div id="searchup-design" class="viz-dotted-background">
+  <section class="su-panel" aria-label="SearchUp launcher">
+    <header class="su-search">
+      <i data-lucide="search" aria-hidden="true"></i>
+      <input type="search" aria-label="SearchUp query" value="budget" placeholder="Search apps, files, and actions">
+      <kbd>Esc</kbd>
+    </header>
+    <div class="su-tools">
+      <div class="su-filters" aria-label="Search scope">
+        <button type="button" data-scope="all" aria-pressed="true">All</button>
+        <button type="button" data-scope="app" aria-pressed="false">Apps</button>
+        <button type="button" data-scope="file" aria-pressed="false">Files</button>
+        <button type="button" data-scope="action" aria-pressed="false">Actions</button>
+      </div>
+      <button type="button" class="su-preview-toggle" aria-expanded="true" aria-controls="searchup-result-preview">
+        <i data-lucide="panels-top-left" aria-hidden="true"></i> Preview
+      </button>
+    </div>
+    <div class="su-body">
+      <section class="su-results" aria-label="Search results">
+        <button type="button" class="su-result" data-kind="file" aria-pressed="true"
+          data-title="Budget review.pdf" data-detail="Documents / Finance"
+          data-summary="The revised budget includes planned spending for equipment, software, and travel. Review the updated figures before the next finance meeting.">
+          <span class="su-icon"><i data-lucide="file-text" aria-hidden="true"></i></span>
+          <span><strong>Budget review.pdf</strong><small>Documents / Finance</small></span>
+        </button>
+        <button type="button" class="su-result" data-kind="file" aria-pressed="false"
+          data-title="Team budget.ods" data-detail="Documents / Operations"
+          data-summary="Spreadsheet · 24 KB">
+          <span class="su-icon"><i data-lucide="table-2" aria-hidden="true"></i></span>
+          <span><strong>Team budget.ods</strong><small>Documents / Operations</small></span>
+        </button>
+        <button type="button" class="su-result" data-kind="file" aria-pressed="false"
+          data-title="Budget archive" data-detail="Documents / Finance"
+          data-summary="Folder">
+          <span class="su-icon"><i data-lucide="folder" aria-hidden="true"></i></span>
+          <span><strong>Budget archive</strong><small>Documents / Finance</small></span>
+        </button>
+        <button type="button" class="su-result" data-kind="app" aria-pressed="false" hidden
+          data-title="Firefox" data-detail="Web browser" data-summary="Launch Firefox">
+          <span class="su-icon"><i data-lucide="globe" aria-hidden="true"></i></span>
+          <span><strong>Firefox</strong><small>Web browser</small></span>
+        </button>
+        <button type="button" class="su-result" data-kind="action" aria-pressed="false" hidden
+          data-title="12" data-detail="8 + 4" data-summary="Copy the calculation result">
+          <span class="su-icon"><i data-lucide="calculator" aria-hidden="true"></i></span>
+          <span><strong>12</strong><small>8 + 4</small></span>
+        </button>
+        <button type="button" class="su-result" data-kind="action" aria-pressed="false" hidden
+          data-title="Open Settings" data-detail="System settings" data-summary="Open your desktop settings">
+          <span class="su-icon"><i data-lucide="settings" aria-hidden="true"></i></span>
+          <span><strong>Open Settings</strong><small>System settings</small></span>
+        </button>
+        <p class="su-empty" hidden>No results. Try “budget”, “Firefox”, or “8 + 4”.</p>
+      </section>
+      <aside id="searchup-result-preview" class="su-preview" aria-label="Selected result preview">
+        <strong class="su-preview-title">Budget review.pdf</strong>
+        <small class="su-preview-path">Documents / Finance</small>
+        <p class="su-preview-text">The revised budget includes planned spending for equipment, software, and travel. Review the updated figures before the next finance meeting.</p>
+        <button type="button" class="su-reveal"><i data-lucide="folder-open" aria-hidden="true"></i> Show in Files</button>
+      </aside>
+    </div>
+    <footer class="su-footer">
+      <strong>SearchUp</strong>
+      <span class="su-feedback" aria-live="polite"></span>
+      <span class="su-key"><kbd>↑</kbd> <kbd>↓</kbd> Select</span>
+      <span class="su-key"><kbd>↵</kbd> Open</span>
+    </footer>
+  </section>
+  <button type="button" class="su-reopen" hidden>Open SearchUp <kbd>Super + Space</kbd></button>
+</div>
+<style>
+  #searchup-design {
+    color-scheme: light dark;
+    --su-bg: light-dark(#faf9f7, #211e1c);
+    --su-fg: light-dark(#29221d, #faf2e9);
+    --su-low: light-dark(#62554b, #c0afa2);
+    --su-border: light-dark(#e2d8cf, #484039);
+    --su-alt: light-dark(#f4eee8, #2b2521);
+    --su-selected: light-dark(#f6e2d4, #493026);
+    --su-accent: light-dark(#90401e, #ffad81);
+    padding: clamp(12px, 4vw, 34px);
+    font: 14px/1.45 system-ui, sans-serif;
+    color: var(--su-fg);
+  }
+  #searchup-design [hidden] { display: none !important; }
+  #searchup-design .su-panel {
+    max-width: 680px;
+    margin-inline: auto;
+    overflow: hidden;
+    background: var(--su-bg);
+    border: 1px solid var(--su-border);
+    border-radius: 15px;
+    box-shadow: 0 12px 32px light-dark(#211a141a, #0005);
+  }
+  #searchup-design button {
+    color: inherit;
+    background: transparent;
+    border: 0;
+    border-radius: 7px;
+    padding: 6px 9px;
+    font: inherit;
+  }
+  #searchup-design button:hover { background: var(--su-alt); }
+  #searchup-design button[aria-pressed="true"] { background: var(--su-selected); }
+  #searchup-design .su-search,
+  #searchup-design .su-tools,
+  #searchup-design .su-footer { display: flex; align-items: center; gap: 10px; }
+  #searchup-design .su-search { padding: 15px 16px 10px; }
+  #searchup-design .su-search input {
+    min-width: 0;
+    flex: 1;
+    padding: 5px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: 500 22px/1.3 system-ui, sans-serif;
+  }
+  #searchup-design svg { flex: none; width: 17px; height: 17px; }
+  #searchup-design .su-search svg { width: 22px; height: 22px; color: var(--su-accent); }
+  #searchup-design .su-tools {
+    justify-content: space-between;
+    flex-wrap: wrap;
+    padding: 0 10px 8px;
+    border-bottom: 1px solid var(--su-border);
+  }
+  #searchup-design .su-filters { display: flex; flex-wrap: wrap; gap: 2px; }
+  #searchup-design .su-preview-toggle,
+  #searchup-design .su-reveal { display: inline-flex; align-items: center; gap: 6px; }
+  #searchup-design .su-body { display: flex; min-height: 212px; }
+  #searchup-design .su-results { flex: 1; min-width: 0; padding: 8px; }
+  #searchup-design .su-result {
+    display: flex;
+    width: 100%;
+    min-height: 51px;
+    align-items: center;
+    gap: 10px;
+    text-align: left;
+  }
+  #searchup-design .su-icon { display: grid; place-items: center; width: 26px; color: var(--su-accent); }
+  #searchup-design .su-result small,
+  #searchup-design .su-preview small { display: block; overflow-wrap: anywhere; color: var(--su-low); }
+  #searchup-design .su-preview {
+    box-sizing: border-box;
+    width: 42%;
+    background: var(--su-alt);
+    border-inline-start: 1px solid var(--su-border);
+    padding: 16px;
+  }
+  #searchup-design .su-preview-text { margin: 12px 0; color: var(--su-low); }
+  #searchup-design .su-preview .su-reveal { background: var(--su-bg); border: 1px solid var(--su-border); }
+  #searchup-design .su-empty { margin: 15px 10px; color: var(--su-low); }
+  #searchup-design .su-footer {
+    padding: 8px 12px;
+    border-top: 1px solid var(--su-border);
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: var(--su-low);
+  }
+  #searchup-design .su-footer strong { color: var(--su-fg); }
+  #searchup-design .su-feedback { margin-inline-end: auto; }
+  #searchup-design .su-key { white-space: nowrap; }
+  #searchup-design kbd {
+    padding: 1px 4px;
+    border: 1px solid var(--su-border);
+    border-radius: 4px;
+    font: 12px system-ui, sans-serif;
+    color: var(--su-low);
+  }
+  #searchup-design .su-reopen { display: block; margin: 12px auto; background: var(--su-bg); border: 1px solid var(--su-border); }
+  @media (max-width: 520px) {
+    #searchup-design .su-body { display: block; min-height: 0; }
+    #searchup-design .su-preview { width: auto; border-inline-start: 0; border-top: 1px solid var(--su-border); }
+  }
+</style>
+<script>
+(() => {
+  const root = document.getElementById("searchup-design");
+  const panel = root.querySelector(".su-panel");
+  const input = root.querySelector("input");
+  const results = Array.from(root.querySelectorAll(".su-result"));
+  const filters = Array.from(root.querySelectorAll("[data-scope]"));
+  const preview = root.querySelector(".su-preview");
+  const toggle = root.querySelector(".su-preview-toggle");
+  const reveal = root.querySelector(".su-reveal");
+  const empty = root.querySelector(".su-empty");
+  const feedback = root.querySelector(".su-feedback");
+  const reopen = root.querySelector(".su-reopen");
+  let scope = "all";
+  let selected = results[0];
+
+  function select(result) {
+    selected = result;
+    feedback.textContent = "";
+    for (const row of results) row.setAttribute("aria-pressed", String(row === result));
+    root.querySelector(".su-preview-title").textContent = result?.dataset.title ?? "No result selected";
+    root.querySelector(".su-preview-path").textContent = result?.dataset.detail ?? "";
+    root.querySelector(".su-preview-text").textContent = result?.dataset.summary ?? "";
+    reveal.hidden = result?.dataset.kind !== "file";
+  }
+
+  function filterResults() {
+    const query = input.value.trim().toLowerCase().replace(/\s+/g, "");
+    for (const row of results) {
+      const text = (row.dataset.title + row.dataset.detail).toLowerCase().replace(/\s+/g, "");
+      row.hidden = (scope !== "all" && scope !== row.dataset.kind) || !text.includes(query);
+    }
+    const visible = results.filter(row => !row.hidden);
+    empty.hidden = visible.length > 0;
+    select(visible.includes(selected) ? selected : visible[0]);
+  }
+
+  function setPreview(open) {
+    preview.hidden = !open;
+    toggle.setAttribute("aria-expanded", String(open));
+  }
+
+  for (const button of filters) button.addEventListener("click", () => {
+    scope = button.dataset.scope;
+    for (const filter of filters) filter.setAttribute("aria-pressed", String(filter === button));
+    filterResults();
+    input.focus();
+  });
+  for (const row of results) row.addEventListener("click", () => select(row));
+  input.addEventListener("input", filterResults);
+  toggle.addEventListener("click", () => setPreview(preview.hidden));
+  reveal.addEventListener("click", () => {
+    feedback.textContent = "Show " + selected.dataset.title + " in Files";
+  });
+  reopen.addEventListener("click", () => {
+    panel.hidden = false;
+    reopen.hidden = true;
+    input.focus();
+  });
+  panel.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      if (!preview.hidden) {
+        setPreview(false);
+        input.focus();
+      } else {
+        panel.hidden = true;
+        reopen.hidden = false;
+        reopen.focus();
+      }
+    }
+    if (event.ctrlKey && event.code === "Space") {
+      event.preventDefault();
+      setPreview(preview.hidden);
+    }
+    if (event.target !== input) return;
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      const visible = results.filter(row => !row.hidden);
+      const next = visible.indexOf(selected) + (event.key === "ArrowDown" ? 1 : -1);
+      if (visible[next]) select(visible[next]);
+    }
+    if (event.key === "Enter" && selected) {
+      const action = selected.dataset.title === "12" ? "Copy " : "Open ";
+      feedback.textContent = action + selected.dataset.title;
+    }
+  });
+})();
+</script>

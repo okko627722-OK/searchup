@@ -1,0 +1,39 @@
+[package]
+name = "searchup"
+version = "1.0.1"
+edition = "2024"
+rust-version = "1.89"
+description = "A fast, local-first desktop and terminal search launcher for Linux"
+license = "MIT"
+readme = "README.md"
+homepage = "https://github.com/okko627722-OK/searchup"
+repository = "https://github.com/okko627722-OK/searchup"
+keywords = ["launcher", "search", "gtk4", "linux", "tui"]
+categories = ["command-line-utilities", "gui", "filesystem"]
+
+[features]
+default = ["desktop"]
+desktop = ["dep:gtk", "dep:async-channel", "dep:ureq", "dep:url", "dep:libloading", "dep:ring", "dep:base64", "dep:libc", "dep:unicode-width"]
+
+[dependencies]
+async-channel = { version = "2", optional = true }
+base64 = { version = "0.22", optional = true }
+crossbeam-channel = "0.5"
+gtk = { package = "gtk4", version = "0.10", features = ["v4_12"], optional = true }
+libc = { version = "0.2", optional = true }
+libloading = { version = "0.7", optional = true }
+notify = "8.2"
+quick-xml = "0.39"
+ring = { version = "0.17", optional = true }
+rusqlite = "0.32"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+unicode-width = { version = "0.2", optional = true }
+ureq = { version = "3.3", features = ["json"], optional = true }
+url = { version = "2.5", optional = true }
+zip = { version = "9.9", default-features = false, features = ["deflate"] }
+
+[[bin]]
+name = "searchup"
+path = "src/main.rs"
+required-features = ["desktop"]

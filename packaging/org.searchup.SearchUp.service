@@ -1,0 +1,3 @@
+[D-BUS Service]
+Name=org.searchup.SearchUp
+Exec=/usr/bin/searchup --gapplication-service

@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+project=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
+case "${1:-}" in
+    "") exec "$project/launch" --install ;;
+    --remove) exec "$project/launch" --uninstall ;;
+    *) printf '%s\n' 'Usage: ./setup [--remove]' >&2; exit 2 ;;
+esac

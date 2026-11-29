@@ -1,0 +1,16 @@
+[Desktop Entry]
+Type=Application
+Name=SearchUp
+Comment=Search files and launch applications
+Exec=/usr/bin/searchup --settings
+Icon=system-search
+Terminal=false
+StartupNotify=true
+DBusActivatable=true
+Categories=Utility;
+Actions=Search;
+
+[Desktop Action Search]
+Name=Open Search
+Exec=/usr/bin/searchup --search
+X-KDE-Shortcuts=Meta+Space

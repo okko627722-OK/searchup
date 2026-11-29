@@ -1,0 +1,42 @@
+#compdef searchup
+
+local -a commands filters query_options
+local result=1
+commands=(
+    'find:Print local results'
+    '--tui:Open terminal search'
+    '--search:Open graphical search'
+    '--settings:Open graphical Settings'
+    '--help-window:Open graphical Help'
+    '--help:Show command usage'
+    '--background:Start the background service'
+    '--quit:Stop SearchUp'
+    '--version:Print the version'
+    '--install:Install the app menu entry'
+    '--uninstall:Remove desktop integration'
+)
+filters=(
+    'kind\:app:Applications' 'kind\:file:Files and folders' 'kind\:folder:Folders'
+    'kind\:document:Documents' 'kind\:pdf:PDF documents' 'kind\:image:Images'
+    'kind\:audio:Audio files' 'kind\:video:Video files' 'kind\:action:Actions and calculations'
+)
+
+if (( CURRENT == 2 )); then
+    case $PREFIX in
+        (/*|\~*) _files && result=0 ;;
+        (k*) _describe -t filters 'search filter' filters && result=0 ;;
+        (*) _describe -t commands 'SearchUp command or option' commands && result=0 ;;
+    esac
+elif (( CURRENT == 3 )) && [[ ${words[2]} == (find|--tui|--) ]]; then
+    case $PREFIX in
+        (/*|\~*) _files && result=0 ;;
+        (*)
+            _describe -t filters 'search filter' filters && result=0
+            if [[ ${words[2]} != -- ]]; then
+                query_options=('--help:Show search usage')
+                _describe -t options 'option' query_options && result=0
+            fi
+            ;;
+    esac
+fi
+return $result

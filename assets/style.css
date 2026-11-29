@@ -1,0 +1,616 @@
+window.searchup {
+    background-color: @searchup_background;
+    background-image: linear-gradient(145deg, alpha(@searchup_accent, .13), transparent 60%);
+    color: @searchup_foreground;
+}
+
+.searchup label,
+.settings-window label {
+    color: @searchup_foreground;
+}
+
+.searchup .launcher-header {
+    background: alpha(@searchup_surface, .26);
+    border: 0;
+    box-shadow: none;
+    color: @searchup_foreground;
+    min-height: 38px;
+    padding: 3px 12px;
+}
+
+.searchup .launcher-header button {
+    color: @searchup_foreground;
+}
+
+.searchup .brand,
+.settings-window .brand {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.searchup .brand-mark,
+.settings-window .brand-mark {
+    background-image: linear-gradient(140deg, @searchup_accent, @searchup_highlight);
+    border-radius: 7px;
+    color: @searchup_on_accent;
+    padding: 5px;
+}
+
+.searchup .query-area {
+    padding: 12px 21px 11px;
+}
+
+.searchup entry.search,
+.searchup searchentry {
+    background: alpha(@searchup_surface, .76);
+    border: 1px solid alpha(@searchup_accent, .40);
+    border-radius: 12px;
+    box-shadow: none;
+    color: @searchup_foreground;
+    font-size: 22px;
+    min-height: 50px;
+    padding: 0 13px;
+}
+
+.searchup entry.search:focus-within,
+.searchup searchentry:focus-within {
+    border-color: @searchup_accent;
+}
+
+.searchup entry.search image,
+.searchup searchentry image {
+    color: @searchup_accent;
+    margin-right: 7px;
+}
+
+.searchup entry.search placeholder,
+.searchup searchentry placeholder,
+.searchup .secondary {
+    color: @searchup_secondary;
+}
+
+.searchup .search-toolbar {
+    padding: 0 21px 12px;
+    border-bottom: 1px solid alpha(@searchup_accent, .20);
+}
+
+.searchup button.scope,
+.searchup button.web-search,
+.searchup button.ask-ai {
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    box-shadow: none;
+    color: @searchup_foreground;
+    min-height: 27px;
+    padding: 3px 11px;
+    text-shadow: none;
+}
+
+.searchup button.scope:hover {
+    background: alpha(@searchup_accent, .13);
+}
+
+.searchup button.scope:checked {
+    background: alpha(@searchup_accent, .19);
+    border-color: alpha(@searchup_accent, .39);
+    color: @searchup_foreground;
+}
+
+.searchup button.preview-toggle {
+    margin-right: 3px;
+}
+
+.searchup button.ask-ai {
+    background: alpha(@searchup_highlight, .20);
+    border-color: alpha(@searchup_highlight, .47);
+    color: @searchup_foreground;
+    font-weight: 600;
+    margin-left: 7px;
+}
+
+.searchup button.ask-ai:hover {
+    background: alpha(@searchup_highlight, .31);
+}
+
+.searchup button.ask-ai:disabled {
+    opacity: .58;
+}
+
+.searchup button.ask-ai:disabled label {
+    color: @searchup_secondary;
+}
+
+.searchup button.scope:focus-visible,
+.searchup button.web-search:focus-visible,
+.searchup button.ask-ai:focus-visible {
+    border-color: @searchup_accent;
+}
+
+.searchup .web-toolbar-divider {
+    background: alpha(@searchup_accent, .27);
+    margin: 5px 4px;
+    min-width: 1px;
+}
+
+.searchup button.web-search {
+    background: alpha(@searchup_online, .12);
+    border-color: alpha(@searchup_online, .36);
+    color: @searchup_online;
+    font-weight: 600;
+}
+
+.searchup button.web-search:hover {
+    background: alpha(@searchup_online, .21);
+    border-color: alpha(@searchup_online, .55);
+}
+
+.searchup button.web-search label {
+    color: inherit;
+}
+
+.searchup button.web-search:disabled {
+    opacity: .58;
+}
+
+.searchup .launcher-body,
+.searchup .result-scroller,
+.searchup .result-scroller viewport,
+.searchup .result-list {
+    background: transparent;
+}
+
+.searchup .result-list {
+    padding: 6px 14px 10px;
+}
+
+.searchup .result-list row {
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    color: @searchup_foreground;
+}
+
+.searchup .result-list row:hover {
+    background: alpha(@searchup_accent, .11);
+}
+
+.searchup .result-list row:selected {
+    background-image: linear-gradient(90deg, alpha(@searchup_accent, .26), alpha(@searchup_highlight, .20));
+    border-color: alpha(@searchup_accent, .45);
+}
+
+.searchup .result-group {
+    color: @searchup_secondary;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 10px 10px 6px;
+}
+
+.searchup .web-result-heading {
+    padding: 17px 10px 7px;
+}
+
+.searchup .web-result-heading .web-result-title {
+    color: @searchup_online;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.searchup .web-result-divider {
+    background: linear-gradient(90deg, alpha(@searchup_online, .39), alpha(@searchup_online, .08));
+    min-height: 1px;
+}
+
+.searchup .result {
+    min-height: 45px;
+    padding: 6px 11px;
+}
+
+.searchup .result-title {
+    font-size: 15px;
+    font-weight: 650;
+}
+
+.searchup .result-icon {
+    background: alpha(@searchup_accent, .17);
+    border-radius: 9px;
+    color: @searchup_accent;
+    padding: 8px;
+}
+
+.searchup row#Files .result-icon {
+    background: alpha(@searchup_files, .15);
+    color: @searchup_files;
+}
+
+.searchup row#Web .result-icon {
+    background: alpha(@searchup_online, .15);
+    color: @searchup_online;
+}
+
+.searchup row#Answer .result-icon,
+.searchup row#AI .result-icon,
+.searchup row#Pinned .result-icon {
+    background: alpha(@searchup_highlight, .16);
+    color: @searchup_highlight;
+}
+
+.searchup .secondary,
+.searchup .preview-text {
+    font-size: 13px;
+}
+
+.searchup .empty {
+    color: @searchup_secondary;
+    padding: 16px;
+}
+
+.searchup .preview {
+    background: alpha(@searchup_accent, .07);
+    border-left: 1px solid alpha(@searchup_accent, .23);
+}
+
+.searchup .preview viewport {
+    background: transparent;
+}
+
+.searchup .preview-contents {
+    padding: 17px;
+}
+
+.searchup .preview-title {
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.searchup .preview-text {
+    color: @searchup_foreground;
+}
+
+.searchup .preview button {
+    background: alpha(@searchup_accent, .15);
+    border: 1px solid alpha(@searchup_accent, .34);
+    border-radius: 8px;
+    box-shadow: none;
+    color: @searchup_foreground;
+    text-shadow: none;
+}
+
+.searchup .preview button:hover {
+    background: alpha(@searchup_accent, .25);
+}
+
+.searchup .search-footer {
+    background: alpha(@searchup_surface, .28);
+    border-top: 1px solid alpha(@searchup_accent, .20);
+    padding: 10px 17px;
+}
+
+.searchup button.pin-button {
+    background: transparent;
+    border: 1px solid alpha(@searchup_accent, .28);
+    border-radius: 7px;
+    box-shadow: none;
+    color: @searchup_foreground;
+    font-size: 13px;
+    min-height: 22px;
+    padding: 1px 8px;
+    text-shadow: none;
+}
+
+.searchup button.pin-button:hover {
+    background: alpha(@searchup_accent, .13);
+}
+
+.searchup button.pin-button:focus-visible {
+    border-color: @searchup_accent;
+}
+
+.searchup button.pin-button:disabled {
+    opacity: .46;
+}
+
+window.pin-dialog {
+    background-color: @searchup_opaque;
+    color: @searchup_foreground;
+}
+
+.pin-dialog headerbar {
+    background: alpha(@searchup_accent, .09);
+    border-bottom: 1px solid alpha(@searchup_accent, .18);
+    box-shadow: none;
+    color: @searchup_foreground;
+}
+
+.pin-dialog .pin-form {
+    padding: 16px 18px;
+}
+
+.pin-dialog .pin-form .result-title {
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.pin-dialog .pin-form .pin-error {
+    color: @searchup_highlight;
+}
+
+.pin-dialog .pin-form entry {
+    background: @searchup_surface;
+    border: 1px solid alpha(@searchup_accent, .34);
+    border-radius: 8px;
+    box-shadow: none;
+    color: @searchup_foreground;
+}
+
+.pin-dialog .pin-form entry:focus-within {
+    border-color: @searchup_accent;
+}
+
+.pin-dialog .pin-actions {
+    margin-top: 8px;
+}
+
+.pin-dialog .pin-actions button {
+    background: alpha(@searchup_accent, .08);
+    border: 1px solid alpha(@searchup_accent, .25);
+    border-radius: 8px;
+    box-shadow: none;
+    color: @searchup_foreground;
+    text-shadow: none;
+}
+
+.pin-dialog .pin-actions button:hover {
+    background: alpha(@searchup_accent, .18);
+}
+
+.pin-dialog .pin-actions button.pin-save {
+    background: alpha(@searchup_accent, .20);
+    border-color: alpha(@searchup_accent, .53);
+}
+
+.pin-dialog .pin-actions button.pin-save:hover {
+    background: alpha(@searchup_accent, .32);
+}
+
+window.settings-window {
+    background-color: @searchup_opaque;
+    background-image: linear-gradient(145deg, alpha(@searchup_accent, .11), transparent 58%);
+    color: @searchup_foreground;
+}
+
+.settings-window .settings-header {
+    background: alpha(@searchup_surface, .63);
+    border-bottom: 1px solid alpha(@searchup_accent, .18);
+    box-shadow: none;
+    color: @searchup_foreground;
+    min-height: 38px;
+    padding: 3px 12px;
+}
+
+.settings-window .settings-header windowcontrols button {
+    color: @searchup_foreground;
+}
+
+.settings-window .settings-sidebar {
+    background: alpha(@searchup_surface, .36);
+    border-right: 1px solid alpha(@searchup_accent, .18);
+    min-width: 154px;
+    padding: 16px 12px 12px;
+}
+
+.settings-window .settings-navigation,
+.settings-window .settings-scroll,
+.settings-window .settings-scroll viewport {
+    background: transparent;
+}
+
+.settings-window .settings-navigation row {
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    color: @searchup_secondary;
+    margin-bottom: 4px;
+}
+
+.settings-window .settings-navigation row:hover {
+    background: alpha(@searchup_accent, .11);
+}
+
+.settings-window .settings-navigation row:selected {
+    background: alpha(@searchup_accent, .20);
+    border-color: alpha(@searchup_accent, .33);
+    color: @searchup_foreground;
+}
+
+.settings-window .settings-nav-item {
+    padding: 9px 10px;
+}
+
+.settings-window .settings-nav-item image,
+.settings-window .settings-folder-row image {
+    color: @searchup_accent;
+}
+
+.settings-window .settings-nav-label {
+    color: @searchup_secondary;
+    font-weight: 650;
+}
+
+.settings-window .settings-navigation row:selected .settings-nav-label {
+    color: @searchup_foreground;
+}
+
+.settings-window .settings-content {
+    padding: 24px 26px;
+}
+
+.settings-window .settings-page-title {
+    font-size: 26px;
+    font-weight: 750;
+    margin-bottom: 2px;
+}
+
+.settings-window .settings-heading {
+    color: @searchup_secondary;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.settings-window .settings-section {
+    background: alpha(@searchup_surface, .78);
+    border: 1px solid alpha(@searchup_accent, .24);
+    border-radius: 12px;
+    padding: 15px;
+}
+
+.settings-window .setting-title {
+    color: @searchup_foreground;
+    font-weight: 650;
+}
+
+.settings-window .settings-description {
+    color: @searchup_secondary;
+    font-size: 13px;
+}
+
+.settings-window .settings-feedback {
+    background: alpha(@searchup_surface, .72);
+    border-top: 1px solid alpha(@searchup_accent, .20);
+    padding: 11px 20px;
+}
+
+.settings-window .settings-content button,
+.settings-window .settings-sidebar button,
+.settings-window .settings-header button.settings-primary {
+    background: alpha(@searchup_accent, .09);
+    border: 1px solid alpha(@searchup_accent, .26);
+    border-radius: 8px;
+    box-shadow: none;
+    color: @searchup_foreground;
+    min-height: 25px;
+    text-shadow: none;
+}
+
+.settings-window button.flat {
+    background: transparent;
+    border-color: transparent;
+}
+
+.settings-window .settings-content button:hover,
+.settings-window .settings-sidebar button:hover,
+.settings-window .settings-header button.settings-primary:hover {
+    background: alpha(@searchup_accent, .18);
+    color: @searchup_foreground;
+}
+
+.settings-window button:focus-visible,
+.settings-window row:focus-visible {
+    outline-color: @searchup_accent;
+}
+
+.settings-window button.settings-primary,
+.settings-window button.theme-choice:checked {
+    background: alpha(@searchup_accent, .20);
+    border-color: alpha(@searchup_accent, .62);
+}
+
+.settings-window button.settings-primary:hover,
+.settings-window button.theme-choice:checked:hover {
+    background: alpha(@searchup_accent, .30);
+}
+
+.settings-window button:disabled {
+    opacity: .6;
+}
+
+.settings-window .theme-grid flowboxchild {
+    padding: 0;
+}
+
+.settings-window button.theme-choice {
+    font-size: 12px;
+    font-weight: 650;
+    padding: 5px;
+}
+
+.settings-window button.theme-choice drawingarea {
+    border: 1px solid alpha(@searchup_accent, .28);
+}
+
+.settings-window button.theme-choice image {
+    color: @searchup_accent;
+}
+
+.settings-window separator {
+    background: alpha(@searchup_accent, .18);
+    margin: 2px 0;
+}
+
+.settings-window entry,
+.settings-window passwordentry {
+    background: @searchup_opaque;
+    border: 1px solid alpha(@searchup_accent, .30);
+    border-radius: 8px;
+    box-shadow: none;
+    color: @searchup_foreground;
+}
+
+.settings-window entry:focus-within,
+.settings-window passwordentry:focus-within {
+    border-color: @searchup_accent;
+}
+
+.settings-window entry image,
+.settings-window passwordentry image,
+.settings-window entry placeholder,
+.settings-window passwordentry placeholder {
+    color: @searchup_secondary;
+}
+
+.settings-window popover contents {
+    background: @searchup_surface;
+    border: 1px solid alpha(@searchup_accent, .36);
+    border-radius: 9px;
+    color: @searchup_foreground;
+}
+
+.settings-window popover listview {
+    background: transparent;
+    color: @searchup_foreground;
+}
+
+.settings-window popover listview row:selected,
+.settings-window popover listview row:hover {
+    background: alpha(@searchup_accent, .21);
+    color: @searchup_foreground;
+}
+
+.settings-window scale trough,
+.settings-window switch {
+    background: alpha(@searchup_accent, .17);
+    border-color: alpha(@searchup_accent, .37);
+    box-shadow: none;
+}
+
+.settings-window scale highlight,
+.settings-window switch:checked {
+    background: @searchup_accent;
+    border-color: @searchup_accent;
+}
+
+.settings-window scale slider,
+.settings-window switch slider {
+    background: @searchup_foreground;
+    border-color: transparent;
+    box-shadow: none;
+}
+
+.settings-window switch:checked slider {
+    background: @searchup_on_accent;
+}
+
+.settings-window scale value {
+    color: @searchup_secondary;
+}
