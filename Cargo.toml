@@ -6,7 +6,6 @@ rust-version = "1.89"
 description = "A fast, local-first desktop and terminal search launcher for Linux"
 license = "MIT"
 readme = "README.md"
-homepage = "https://github.com/okko627722-OK/searchup"
 repository = "https://github.com/okko627722-OK/searchup"
 keywords = ["launcher", "search", "gtk4", "linux", "tui"]
 categories = ["command-line-utilities", "gui", "filesystem"]

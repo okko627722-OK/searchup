@@ -921,9 +921,7 @@ fn decode_text(bytes: Vec<u8>) -> String {
             }
         })
     {
-        let units = bytes[2..]
-            .chunks_exact(2)
-            .map(|unit| order([unit[0], unit[1]]));
+        let units = bytes[2..].as_chunks::<2>().0.iter().copied().map(order);
         return char::decode_utf16(units)
             .map(|character| character.unwrap_or(char::REPLACEMENT_CHARACTER))
             .collect();
