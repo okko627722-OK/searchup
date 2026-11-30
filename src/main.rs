@@ -80,7 +80,7 @@ impl Session {
             config: RefCell::new(config),
             config_error,
             index,
-            binary: std::env::current_exe().unwrap_or_else(|_| PathBuf::from("searchup")),
+            binary: desktop::current_executable().unwrap_or_else(|_| PathBuf::from("searchup")),
             config_save: RefCell::default(),
         });
         if let Some(display) = gdk::Display::default() {
@@ -139,9 +139,7 @@ fn main() -> glib::ExitCode {
     if let [_, command] = arguments.as_slice() {
         let result = match command.as_str() {
             "--install" => Some(
-                std::env::current_exe()
-                    .map_err(|error| error.to_string())
-                    .and_then(|program| desktop::install_entry(&program)),
+                desktop::current_executable().and_then(|program| desktop::install_entry(&program)),
             ),
             "--uninstall" => Some(desktop::uninstall()),
             _ => None,

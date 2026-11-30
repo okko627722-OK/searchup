@@ -10,9 +10,17 @@ pub(crate) struct LocalApp {
 }
 
 pub(crate) fn installed_apps() -> Vec<LocalApp> {
+    let own_desktop = format!("{}.desktop", searchup::config::APP_ID);
     let mut apps: Vec<_> = gio::AppInfo::all()
         .into_iter()
-        .filter(|app| app.should_show() && app.id().as_deref() != Some(searchup::config::APP_ID))
+        .filter(|app| {
+            app.should_show()
+                && !app.id().is_some_and(|id| {
+                    id == searchup::config::APP_ID
+                        || id == own_desktop
+                        || id == crate::desktop::SNAP_DESKTOP_ID
+                })
+        })
         .map(|app| {
             let name = app.display_name().to_string();
             let description = app.description().unwrap_or_default().to_string();

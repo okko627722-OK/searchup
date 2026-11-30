@@ -1,0 +1,92 @@
+name: searchup
+base: core24
+version: "1.0.1"
+summary: Fast local-first desktop and terminal search launcher for Linux
+description: |
+  SearchUp is a fast, local-first GTK4 and terminal launcher for Linux.
+  Launch installed applications, search filenames and full document contents
+  (plain text, source code, DOCX, ODT, and PDF excerpts via SQLite FTS5),
+  evaluate math and unit conversions, pin @alias shortcuts, and optionally
+  query Brave Search or AI providers (ChatGPT, Claude, Gemini) with
+  credentials stored in the desktop keyring.
+
+license: MIT
+icon: snap/gui/searchup.svg
+source-code: https://github.com/okko627722-OK/searchup
+issues: https://github.com/okko627722-OK/searchup/issues
+website: https://github.com/okko627722-OK/searchup
+
+grade: stable
+confinement: classic
+
+platforms:
+  amd64:
+
+lint:
+  ignore:
+    - classic
+    - library
+
+apps:
+  searchup:
+    command: bin/snap-launcher
+    completer: usr/share/bash-completion/completions/searchup
+
+parts:
+  searchup:
+    plugin: nil
+    source: .
+    build-attributes:
+      - enable-patchelf
+    build-packages:
+      - build-essential
+      - curl
+      - ca-certificates
+      - pkg-config
+      - libgtk-4-dev
+      - libglib2.0-dev-bin
+      - libsqlite3-dev
+    stage-packages:
+      - adwaita-icon-theme
+      - gsettings-desktop-schemas
+      - hicolor-icon-theme
+      - libcairo-gobject2
+      - libcairo2
+      - libgdk-pixbuf-2.0-0
+      - libglib2.0-0t64
+      - libgraphene-1.0-0
+      - libgtk-4-1
+      - libgtk-4-common
+      - libpango-1.0-0
+      - libpangocairo-1.0-0
+      - librsvg2-common
+      - libsecret-1-0
+      - libsqlite3-0
+      - poppler-utils
+      - shared-mime-info
+    override-build: |
+      craftctl default
+      export RUSTUP_HOME="$CRAFT_PART_BUILD/.rustup"
+      export CARGO_HOME="$CRAFT_PART_BUILD/.cargo"
+      if [ ! -x "$CARGO_HOME/bin/cargo" ]; then
+        curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | \
+          sh -s -- -y --profile minimal --default-toolchain stable --no-modify-path
+      fi
+      export PATH="$CARGO_HOME/bin:$PATH"
+      RUSTFLAGS="--remap-path-prefix=$CRAFT_PART_BUILD=/src --remap-path-prefix=$CARGO_HOME=/cargo" \
+        cargo build --release --locked
+      install -Dm755 target/release/searchup "$CRAFT_PART_INSTALL/bin/searchup"
+      strip --strip-unneeded "$CRAFT_PART_INSTALL/bin/searchup"
+      install -Dm755 snap/local/snap-launcher "$CRAFT_PART_INSTALL/bin/snap-launcher"
+      install -Dm644 packaging/completion/searchup.bash "$CRAFT_PART_INSTALL/usr/share/bash-completion/completions/searchup"
+      install -Dm644 packaging/completion/_searchup "$CRAFT_PART_INSTALL/usr/share/zsh/vendor-completions/_searchup"
+      install -Dm644 README.md "$CRAFT_PART_INSTALL/usr/share/doc/searchup/README.md"
+      install -Dm644 LICENSE "$CRAFT_PART_INSTALL/usr/share/doc/searchup/copyright"
+    override-prime: |
+      craftctl default
+      if [ -d "$CRAFT_PRIME/usr/share/glib-2.0/schemas" ]; then
+        glib-compile-schemas "$CRAFT_PRIME/usr/share/glib-2.0/schemas"
+      fi
+      if [ -d "$CRAFT_PRIME/usr/share/mime" ] && command -v update-mime-database >/dev/null 2>&1; then
+        update-mime-database "$CRAFT_PRIME/usr/share/mime" || true
+      fi

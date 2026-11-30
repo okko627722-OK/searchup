@@ -23,6 +23,16 @@
 
 ## Install on Ubuntu / Debian
 
+### Option 1: Snap Store *(Ubuntu & Snap-enabled distros)*
+
+```sh
+sudo snap install searchup --classic
+```
+
+*(Or install a built `.snap` artifact from GitHub Actions locally with `sudo snap install --classic --dangerous ./searchup_1.0.1_amd64.snap`—see [snap/STORE_REQUEST.md](snap/STORE_REQUEST.md) for Snap Store publishing details.)*
+
+### Option 2: Native `.deb` Package
+
 Download the `.deb` package from [**Releases**](https://github.com/okko627722-OK/searchup/releases) (64-bit `amd64`) and install it with `apt`:
 
 ```sh

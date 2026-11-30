@@ -157,14 +157,15 @@ impl Hit {
     }
 
     fn open(self) -> Result<(), String> {
+        let context = crate::desktop::cli_launch_context();
         let result = match self.target {
-            Target::App(app) => app.launch(&[], gio::AppLaunchContext::NONE),
+            Target::App(app) => app.launch(&[], Some(&context)),
             Target::PinnedApp(id) => gio::DesktopAppInfo::new(&id)
                 .ok_or_else(|| "This pinned app is no longer available.".to_owned())?
-                .launch(&[], gio::AppLaunchContext::NONE),
+                .launch(&[], Some(&context)),
             Target::File(path) => gio::AppInfo::launch_default_for_uri(
                 &gio::File::for_path(path).uri(),
-                gio::AppLaunchContext::NONE,
+                Some(&context),
             ),
             Target::Answer => {
                 println!("{}", self.title);
@@ -611,7 +612,7 @@ fn open_graphical(screen: &Screen, flag: &str) -> Result<(), String> {
     if std::env::var_os("DISPLAY").is_none() && std::env::var_os("WAYLAND_DISPLAY").is_none() {
         return Err("Open SearchUp Help or Settings from a desktop session.".into());
     }
-    let executable = std::env::current_exe().map_err(|error| error.to_string())?;
+    let executable = crate::desktop::current_executable()?;
     let launcher = gio::SubprocessLauncher::new(
         gio::SubprocessFlags::STDOUT_SILENCE | gio::SubprocessFlags::STDERR_SILENCE,
     );

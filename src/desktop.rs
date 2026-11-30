@@ -17,6 +17,7 @@ const CUSTOM_LIST: &str = "custom-keybindings";
 const CUSTOM_PATH: &str =
     "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/searchup/";
 pub const SEARCH_ACTION: &str = "Search";
+pub const SNAP_DESKTOP_ID: &str = "searchup_searchup.desktop";
 const KDE_ACCEL: &str = "org.kde.KGlobalAccel";
 const KDE_ACCEL_BUS: &str = "org.kde.kglobalaccel";
 const KDE_ACCEL_PATH: &str = "/kglobalaccel";
@@ -149,10 +150,66 @@ pub fn set_autostart(executable: &Path, enabled: bool) -> Result<(), String> {
     }
 }
 
+pub fn current_executable() -> Result<PathBuf, String> {
+    if std::env::var_os("SNAP").is_some()
+        && let Some(name) = std::env::var_os("SNAP_NAME").filter(|name| !name.is_empty())
+    {
+        let wrapper = Path::new("/snap/bin").join(name);
+        if wrapper.exists() {
+            return Ok(wrapper);
+        }
+    }
+    std::env::current_exe().map_err(|error| error.to_string())
+}
+
+pub fn clean_host_env(context: &impl IsA<gio::AppLaunchContext>) {
+    if std::env::var_os("SNAP").is_none() {
+        return;
+    }
+    for key in [
+        "GDK_PIXBUF_MODULE_FILE",
+        "GDK_PIXBUF_MODULEDIR",
+        "GIO_MODULE_DIR",
+        "GIO_EXTRA_MODULES",
+        "GTK_PATH",
+        "GTK_EXE_PREFIX",
+        "GSETTINGS_SCHEMA_DIR",
+        "LD_LIBRARY_PATH",
+        "LOCPATH",
+    ] {
+        context.unsetenv(key);
+    }
+    for (saved, target) in [
+        ("SEARCHUP_HOST_XDG_DATA_DIRS", "XDG_DATA_DIRS"),
+        ("SEARCHUP_HOST_PATH", "PATH"),
+    ] {
+        if let Some(value) = std::env::var_os(saved) {
+            if value.is_empty() {
+                context.unsetenv(target);
+            } else {
+                context.setenv(target, value);
+            }
+        }
+    }
+}
+
+pub fn display_launch_context(display: &gdk::Display) -> gdk::AppLaunchContext {
+    let context = display.app_launch_context();
+    clean_host_env(&context);
+    context
+}
+
+pub fn cli_launch_context() -> gio::AppLaunchContext {
+    let context = gio::AppLaunchContext::new();
+    clean_host_env(&context);
+    context
+}
+
 pub fn open_terminal(
     executable: &Path,
     context: &impl IsA<gio::AppLaunchContext>,
 ) -> Result<(), String> {
+    clean_host_env(context);
     let command = terminal_command(executable)?;
     gio::AppInfo::create_from_commandline(
         &command,
@@ -169,17 +226,22 @@ fn terminal_command(executable: &Path) -> Result<String, String> {
     Ok(format!("{} --tui", argument.to_string_lossy()))
 }
 
-pub async fn register_plasma_shortcut() -> Result<(), String> {
-    let id = format!("{APP_ID}.desktop");
-    if !gio::DesktopAppInfo::new(&id).is_some_and(|app| {
-        app.list_actions()
-            .iter()
-            .any(|action| action == SEARCH_ACTION)
-    }) {
-        return Err(
-            "Install SearchUp’s app menu entry with ./setup to enable its Plasma shortcut.".into(),
-        );
-    }
+fn plasma_desktop_id() -> Option<String> {
+    [format!("{APP_ID}.desktop"), SNAP_DESKTOP_ID.to_owned()]
+        .into_iter()
+        .find(|id| {
+            gio::DesktopAppInfo::new(id).is_some_and(|app| {
+                app.list_actions()
+                    .iter()
+                    .any(|action| action == SEARCH_ACTION)
+            })
+        })
+}
+
+pub async fn register_plasma_shortcut() -> Result<String, String> {
+    let id = plasma_desktop_id().ok_or_else(|| {
+        "Install SearchUp’s app menu entry with ./setup to enable its Plasma shortcut.".to_string()
+    })?;
     let bus = gio::bus_get_future(gio::BusType::Session)
         .await
         .map_err(|error| error.to_string())?;
@@ -215,12 +277,13 @@ pub async fn register_plasma_shortcut() -> Result<(), String> {
             .await
             .map_err(|error| error.to_string())?;
     }
-    Ok(())
+    Ok(id)
 }
 
 pub async fn configure_plasma_shortcut(context: &gdk::AppLaunchContext) -> Result<(), String> {
-    register_plasma_shortcut().await?;
-    let uri = format!("systemsettings://kcm_keys/{APP_ID}.desktop");
+    let id = register_plasma_shortcut().await?;
+    clean_host_env(context);
+    let uri = format!("systemsettings://kcm_keys/{id}");
     gio::AppInfo::launch_default_for_uri_future(&uri, Some(context))
         .await
         .map_err(|error| format!("Could not open Plasma’s Shortcuts settings. {error}"))
