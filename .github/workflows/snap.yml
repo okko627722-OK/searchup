@@ -3,6 +3,14 @@ name: Snap Package
 on:
   push:
     branches: [snap]
+    paths:
+      - 'snap/snapcraft.yaml'
+      - 'snap/local/**'
+      - 'snap/gui/**'
+      - 'packaging/**'
+      - 'src/**'
+      - 'Cargo.*'
+      - '.github/workflows/snap.yml'
   pull_request:
     branches: [main]
     paths:
