@@ -932,21 +932,26 @@ fn decode_text(bytes: Vec<u8>) -> String {
     String::from_utf8_lossy(bytes.strip_prefix(&[0xef, 0xbb, 0xbf]).unwrap_or(&bytes)).into_owned()
 }
 
+fn bundled_or_system_tool(relative: &str, fallback: &str) -> PathBuf {
+    if let Some(snap) = std::env::var_os("SNAP") {
+        let candidate = Path::new(&snap).join(relative);
+        if candidate.is_file() {
+            return candidate;
+        }
+    }
+    PathBuf::from(fallback)
+}
+
 fn pdf_text(path: &Path) -> Option<String> {
     let path = std::path::absolute(path).ok()?;
-    let mut child = Command::new("/usr/bin/timeout")
+    let timeout = bundled_or_system_tool("usr/bin/timeout", "/usr/bin/timeout");
+    let pdftotext = bundled_or_system_tool("usr/bin/pdftotext", "/usr/bin/pdftotext");
+    let mut child = Command::new(timeout)
         .env_clear()
         .env("LC_ALL", "C.UTF-8")
-        .args([
-            "--signal=KILL",
-            "3s",
-            "/usr/bin/pdftotext",
-            "-f",
-            "1",
-            "-l",
-            "8",
-            "-layout",
-        ])
+        .args(["--signal=KILL", "3s"])
+        .arg(pdftotext)
+        .args(["-f", "1", "-l", "8", "-layout"])
         .arg(path)
         .arg("-")
         .stdin(Stdio::null())

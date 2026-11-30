@@ -1,4 +1,5 @@
 /target/
 /dist/
 *.deb
+*.snap
 .DS_Store

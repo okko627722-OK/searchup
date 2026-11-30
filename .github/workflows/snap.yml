@@ -1,0 +1,66 @@
+name: Snap Package
+
+on:
+  push:
+    branches: [snap]
+    paths:
+      - 'snap/snapcraft.yaml'
+      - 'snap/local/**'
+      - 'snap/gui/**'
+      - 'packaging/**'
+      - 'src/**'
+      - 'Cargo.*'
+      - '.github/workflows/snap.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'snap/**'
+      - 'src/**'
+      - 'Cargo.*'
+      - '.github/workflows/snap.yml'
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: 'Snap Store channel to release to (when SNAPCRAFT_STORE_CREDENTIALS is set)'
+        required: false
+        default: 'edge'
+
+permissions:
+  contents: read
+
+jobs:
+  snap:
+    name: Build & Smoke-Test Snap
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Build Snap package
+        id: snapcraft
+        uses: canonical/action-build@v1
+
+      - name: Install & smoke-test built Snap
+        run: |
+          sudo snap install --classic --dangerous "${{ steps.snapcraft.outputs.snap }}"
+          /snap/bin/searchup --version
+          output="$(/snap/bin/searchup find '(5 + 3) * 12')"
+          printf '%s\n' "$output"
+          printf '%s\n' "$output" | grep -q $'Answer\t96'
+
+      - name: Upload .snap artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: searchup-snap-amd64
+          path: ${{ steps.snapcraft.outputs.snap }}
+          retention-days: 30
+
+      - name: Publish to Snap Store (when credentials secret is configured)
+        if: github.event_name != 'pull_request' && env.HAS_SNAP_CREDENTIALS == 'true'
+        env:
+          HAS_SNAP_CREDENTIALS: ${{ secrets.SNAPCRAFT_STORE_CREDENTIALS != '' }}
+        uses: canonical/action-publish@v1
+        with:
+          store_login: ${{ secrets.SNAPCRAFT_STORE_CREDENTIALS }}
+          snap: ${{ steps.snapcraft.outputs.snap }}
+          release: ${{ inputs.channel || 'edge' }}

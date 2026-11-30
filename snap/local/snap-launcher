@@ -1,0 +1,42 @@
+#!/bin/sh
+set -eu
+
+# Preserve the clean host environment once so spawned host apps do not inherit Snap overrides.
+if [ -z "${SEARCHUP_HOST_ENV_SAVED:-}" ]; then
+    export SEARCHUP_HOST_ENV_SAVED=1
+    export SEARCHUP_HOST_XDG_DATA_DIRS="${XDG_DATA_DIRS:-/usr/local/share:/usr/share:/var/lib/snapd/desktop}"
+    export SEARCHUP_HOST_PATH="${PATH:-/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/snap/bin}"
+fi
+
+ARCH="x86_64-linux-gnu"
+case "$(uname -m)" in
+    aarch64) ARCH="aarch64-linux-gnu" ;;
+    x86_64)  ARCH="x86_64-linux-gnu" ;;
+esac
+
+export XDG_DATA_DIRS="$SNAP/usr/share:${SEARCHUP_HOST_XDG_DATA_DIRS}:/var/lib/snapd/desktop:/var/lib/flatpak/exports/share"
+
+if [ -d "$SNAP/usr/share/glib-2.0/schemas" ]; then
+    export GSETTINGS_SCHEMA_DIR="$SNAP/usr/share/glib-2.0/schemas"
+fi
+
+PIXBUF_DIR="$SNAP/usr/lib/$ARCH/gdk-pixbuf-2.0/2.10.0"
+QUERY_LOADERS="$SNAP/usr/lib/$ARCH/gdk-pixbuf-2.0/gdk-pixbuf-query-loaders"
+if [ -d "$PIXBUF_DIR/loaders" ] && [ -x "$QUERY_LOADERS" ]; then
+    CACHE_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/searchup"
+    mkdir -p -m 700 "$CACHE_DIR"
+    LOADERS_CACHE="$CACHE_DIR/gdk-pixbuf-loaders-${SNAP_REVISION:-current}.cache"
+    if [ ! -s "$LOADERS_CACHE" ]; then
+        GDK_PIXBUF_MODULEDIR="$PIXBUF_DIR/loaders" "$QUERY_LOADERS" > "$LOADERS_CACHE.tmp" 2>/dev/null \
+            && mv -f "$LOADERS_CACHE.tmp" "$LOADERS_CACHE" || rm -f "$LOADERS_CACHE.tmp"
+    fi
+    if [ -s "$LOADERS_CACHE" ]; then
+        export GDK_PIXBUF_MODULEDIR="$PIXBUF_DIR/loaders"
+        export GDK_PIXBUF_MODULE_FILE="$LOADERS_CACHE"
+    fi
+fi
+
+# Ensure dlopen("libsecret-1.so.0") and GTK modules resolve from the Snap runtime without leaking to children.
+export LD_LIBRARY_PATH="$SNAP/usr/lib/$ARCH:$SNAP/lib/$ARCH${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+
+exec "$SNAP/bin/searchup" "$@"

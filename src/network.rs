@@ -679,7 +679,8 @@ mod chatgpt {
                 params.append_pair("agent_name_hint", "SearchUp");
             }
         }
-        gio::AppInfo::launch_default_for_uri(url.as_str(), None::<&gio::AppLaunchContext>)
+        let context = crate::desktop::cli_launch_context();
+        gio::AppInfo::launch_default_for_uri(url.as_str(), Some(&context))
             .map_err(|_| "Could not open your browser for ChatGPT sign-in.")?;
         let callback = wait_for_callback(listener, &state)?;
         let _guard = session_lock()?;

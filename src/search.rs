@@ -1319,7 +1319,7 @@ impl SearchWindow {
                 self.open_file(path, false);
             }
             Action::Website(url) => {
-                let context = WidgetExt::display(&self.window).app_launch_context();
+                let context = desktop::display_launch_context(&WidgetExt::display(&self.window));
                 match gio::AppInfo::launch_default_for_uri(&url, Some(&context)) {
                     Ok(()) => self.hide(),
                     Err(error) => self.feedback.set_text(error.message()),
@@ -1338,7 +1338,7 @@ impl SearchWindow {
     }
 
     fn launch_app(&self, app: gio::AppInfo, hit: Hit) {
-        let context = WidgetExt::display(&self.window).app_launch_context();
+        let context = desktop::display_launch_context(&WidgetExt::display(&self.window));
         match app.launch(&[], Some(&context)) {
             Ok(()) => {
                 self.remember(hit);
