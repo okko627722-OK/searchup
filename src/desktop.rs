@@ -1,7 +1,7 @@
 //! Per-user desktop integration and reversible GNOME shortcuts.
 
 use gtk::gdk::{self, prelude::*};
-use gtk::gio::{self, prelude::*};
+use gtk::gio;
 use gtk::glib;
 use searchup::config::APP_ID;
 use serde::{Deserialize, Serialize};
